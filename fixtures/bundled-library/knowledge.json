@@ -1,0 +1,161 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "runtime-index-fixture-bundled-library",
+  "edition": "0.1.0",
+  "source": "da08694b5ec743f6d1b76b1155d07771a71ea991c12834cf32597f43ba55f454",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check library availability under a supported runtime revision without assuming separately installed modules.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "runtime-index/bundled-library",
+    "edition": "0.1.0",
+    "fields": {
+      "libraries": "strings",
+      "since": "integer",
+      "removed": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "bundled-library": {
+        "kind": "rule",
+        "explanation": "Check library availability under a supported runtime revision without assuming separately installed modules.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "library": "string",
+          "revision": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "contains": [
+                {
+                  "field": "libraries"
+                },
+                {
+                  "input": "library"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "since"
+                },
+                {
+                  "input": "revision"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "removed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/bundled-library/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/bundled-library/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/bundled-library/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "libraries": {
+          "value": [
+            "core",
+            "text"
+          ],
+          "evidence": [
+            "premise"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 5,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "libraries": {
+          "value": [
+            "core",
+            "text"
+          ],
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 5,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

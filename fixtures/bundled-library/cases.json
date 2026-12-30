@@ -1,0 +1,54 @@
+[
+  {
+    "operation": "bundled-library",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "library": "text",
+      "revision": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "library": "math",
+      "revision": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "library": "text",
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "library": "text",
+      "revision": 3
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

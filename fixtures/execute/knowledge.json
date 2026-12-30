@@ -1,0 +1,186 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "runtime-index-fixture-execute",
+  "edition": "0.1.0",
+  "source": "8cf8d348108f0d3fca31eca9e7e670b5213473dd8b3d5dacaf698b61065f74fc",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require the exact engine, edition, host and execution mode. A matching name without the correct mode cannot establish compatibility.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "runtime-index/execute",
+    "edition": "0.1.0",
+    "fields": {
+      "engine": "string",
+      "edition": "string",
+      "host": "string",
+      "modes": "strings"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "execute": {
+        "kind": "rule",
+        "explanation": "Require the exact engine, edition, host and execution mode. A matching name without the correct mode cannot establish compatibility.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "engine": "string",
+          "edition": "string",
+          "host": "string",
+          "mode": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "engine"
+                },
+                {
+                  "field": "engine"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "edition"
+                },
+                {
+                  "field": "edition"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "host"
+                },
+                {
+                  "field": "host"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "modes"
+                },
+                {
+                  "input": "mode"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/execute/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/execute/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/execute/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "engine": {
+          "value": "vm-4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "edition": {
+          "value": "lang-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "modes": {
+          "value": [
+            "jit",
+            "interpreter"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "engine": {
+          "value": "vm-4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "edition": {
+          "value": "lang-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "modes": {
+          "value": [
+            "jit",
+            "interpreter"
+          ],
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

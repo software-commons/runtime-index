@@ -1,0 +1,61 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/runtime-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "execute": {
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition",
+        "host",
+        "modes"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "bundled-library": {
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition",
+        "libraries",
+        "since",
+        "removed"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}
