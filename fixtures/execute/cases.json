@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "execute",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "engine": "vm-4",
+      "edition": "lang-2",
+      "host": "abi-a",
+      "mode": "jit"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "engine": "vm-4",
+      "edition": "lang-2",
+      "host": "abi-b",
+      "mode": "jit"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "engine": "vm-4",
+      "edition": "lang-2",
+      "host": "abi-a",
+      "mode": "interpreter"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "engine": "vm-4",
+      "edition": "lang-2",
+      "host": "abi-a",
+      "mode": "jit"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
