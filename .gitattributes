@@ -1,2 +1,6 @@
 sces/** -text
 fixtures/** -text
+registry/candidates/** -text
+research/m1/*.json -text
+research/m1/*.jsonl -text
+research/runtime-m1/review/** -text
