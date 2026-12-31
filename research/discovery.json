@@ -1,0 +1,2456 @@
+{
+  "format": "runtime-discovery/1",
+  "task": "runtime-cli-001",
+  "revision": 2,
+  "dataset": "runtime-index",
+  "repository": "software-commons/runtime-index",
+  "status": "proposal-awaiting-independent-omission-challenge",
+  "cutoff_exclusive": "2026-12-31T00:00:00Z",
+  "governance": {
+    "bundle_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+    "graph_commit": "f156421f33a422b12c35e86c39e85f57062509ad",
+    "index_commit": "c8f7a6b410a3d865fb2876bb7a52eed7f9e5ce03",
+    "members": 15,
+    "reader_commit": "a86b40ced8a6c064b47033a14bcfcbd16f16a35f",
+    "sces_commit": "ab26f278422772f2d9e5d4dd016407d14372a710",
+    "scirs_commit": "6f4a00c43d0fa31469294469ce9df0bf785f534f"
+  },
+  "predicates": {
+    "bundled-library": {
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition",
+        "libraries",
+        "since",
+        "removed"
+      ],
+      "targeted_review": true
+    },
+    "execute": {
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition",
+        "host",
+        "modes"
+      ],
+      "targeted_review": true
+    },
+    "identity": {
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "scope_dimensions": [
+        "engine",
+        "mode",
+        "target",
+        "edition"
+      ],
+      "targeted_review": true
+    }
+  },
+  "proposed_editions": {
+    "dataset": "1.0.0",
+    "schema": "1.0.0",
+    "rules": "1.0.0",
+    "reader": "1.1.1",
+    "contract": "software-commons/1.0"
+  },
+  "lead_status": "unexamined",
+  "origin": "runtime-cli-001 author proposals only",
+  "source_inspections": 0,
+  "findings": [],
+  "selected_claims": [],
+  "peer_bindings": [],
+  "reviews": [],
+  "qualification": null,
+  "cohorts": [
+    {
+      "id": "a2d1405c0bed4a788f4055fef1bb9847",
+      "key": "P",
+      "engine": "CPython",
+      "order": "Consecutive Python 3 minor lines at first final release. Enumerate all intervening patches separately to check the historical comparison.",
+      "modes": [
+        "-c command",
+        "-m module",
+        "-m package",
+        "script file",
+        "directory entry",
+        "stdin pipe",
+        "terminal interactive",
+        "zip entry"
+      ],
+      "editions": [
+        "Python 3.12",
+        "Python 3.13"
+      ],
+      "features": [
+        "argv[0]",
+        "__main__ binding",
+        "stdin inspect transition",
+        "type parameter defaults",
+        "GIL profile"
+      ],
+      "libraries": [
+        "audioop",
+        "tomllib",
+        "tkinter",
+        "sqlite3"
+      ],
+      "release_leads": [
+        "a2c27c4cc5c941fcaf1172fb5cae6c09",
+        "9d6f87c469284de2855dbed1bb51801d"
+      ],
+      "prior_mode_map": {
+        "directory or zip entry": [
+          "directory entry",
+          "zip entry"
+        ]
+      },
+      "profiles": [
+        "Windows installer",
+        "Windows embeddable",
+        "macOS universal installer"
+      ],
+      "hosts": [
+        "win-x64",
+        "win-arm",
+        "win-translated",
+        "mac-x64",
+        "mac-arm",
+        "mac-translated"
+      ],
+      "configurations": [
+        "publisher defaults",
+        "free-threaded build",
+        "threaded build with GIL enabled",
+        "installer component omitted"
+      ],
+      "prior_target_map": [
+        {
+          "previous": "Windows x86-64 installer",
+          "hosts": [
+            "win-x64"
+          ],
+          "profiles": [
+            "Windows installer"
+          ]
+        },
+        {
+          "previous": "Windows x86-64 embeddable",
+          "hosts": [
+            "win-x64"
+          ],
+          "profiles": [
+            "Windows embeddable"
+          ]
+        },
+        {
+          "previous": "macOS universal installer",
+          "hosts": [
+            "mac-x64",
+            "mac-arm",
+            "mac-translated"
+          ],
+          "profiles": [
+            "macOS universal installer"
+          ]
+        },
+        {
+          "previous": "Windows ARM64",
+          "hosts": [
+            "win-arm"
+          ],
+          "profiles": [
+            "Windows installer",
+            "Windows embeddable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "55de0526923146f8890cc1459d1f382b",
+      "key": "N",
+      "engine": "Node.js",
+      "order": "Consecutive stable releases within 22.x, including patch releases in the adjacency test. If an intervening stable release appears, keep it and expand to every adjacent pair.",
+      "modes": [
+        "file .cjs",
+        "file .mjs",
+        "file .js with type module",
+        "file .js with empty package metadata",
+        "--eval",
+        "stdin pipe",
+        "terminal REPL",
+        "file .js with type commonjs",
+        "file .js with no package metadata",
+        "file .js with invalid type"
+      ],
+      "editions": [
+        "ECMAScript 2023",
+        "ECMAScript 2024"
+      ],
+      "features": [
+        "--input-type",
+        "require of an ES module",
+        "top-level await",
+        "module type detection",
+        "import attributes"
+      ],
+      "libraries": [
+        "node:fs",
+        "node:sqlite",
+        "node:test",
+        "npm"
+      ],
+      "release_leads": [
+        "571d4da3129d4491bf61b3f3babaf996",
+        "a6c34e81515440f78bf8c7c71c980c67"
+      ],
+      "prior_mode_map": {
+        "file .js under explicit package type": [
+          "file .js with type module",
+          "file .js with type commonjs",
+          "file .js with invalid type"
+        ],
+        "file .js without package type": [
+          "file .js with empty package metadata",
+          "file .js with no package metadata"
+        ]
+      },
+      "profiles": [
+        "Windows installer",
+        "Windows archive",
+        "macOS installer",
+        "macOS archive",
+        "Linux archive"
+      ],
+      "hosts": [
+        "win-x64",
+        "win-arm",
+        "win-translated",
+        "mac-x64",
+        "mac-arm",
+        "mac-translated",
+        "linux-gnu",
+        "linux-musl"
+      ],
+      "configurations": [
+        "publisher defaults",
+        "explicit module type",
+        "explicit commonjs type",
+        "require-module flag enabled",
+        "require-module flag disabled",
+        "sqlite flag enabled",
+        "sqlite flag disabled"
+      ],
+      "prior_target_map": [
+        {
+          "previous": "Linux x86-64 glibc",
+          "hosts": [
+            "linux-gnu"
+          ],
+          "profiles": [
+            "Linux archive"
+          ]
+        },
+        {
+          "previous": "Linux x86-64 musl",
+          "hosts": [
+            "linux-musl"
+          ],
+          "profiles": [
+            "Linux archive"
+          ]
+        },
+        {
+          "previous": "macOS arm64",
+          "hosts": [
+            "mac-arm"
+          ],
+          "profiles": [
+            "macOS installer",
+            "macOS archive"
+          ]
+        },
+        {
+          "previous": "Windows x86-64",
+          "hosts": [
+            "win-x64"
+          ],
+          "profiles": [
+            "Windows installer",
+            "Windows archive"
+          ]
+        }
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "id": "a2c27c4cc5c941fcaf1172fb5cae6c09",
+      "cohort": "a2d1405c0bed4a788f4055fef1bb9847",
+      "proposed_version": "3.12.0",
+      "tag": "v3.12.0",
+      "status": "unexamined",
+      "reason": "Preselected adjacent release question. Confirm identity, chronology, completeness and authority.",
+      "sources": [
+        {
+          "id": "84da918286e24b6fa300f7bd05261753",
+          "kind": "release",
+          "search": [
+            "https://www.python.org/downloads/",
+            "https://www.python.org/downloads/release/python-3120/",
+            "https://www.python.org/ftp/python/3.12.0/",
+            "https://github.com/python/cpython/releases/tag/v3.12.0",
+            "https://www.python.org/api/v2/downloads/release/",
+            "https://www.python.org/api/v2/downloads/release_file/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "51752286b24b46779dac7e484ce0b241",
+          "kind": "manual",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/library/sys.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/library/runpy.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/library/__main__.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "4f7a7d70ea224d8b958fd718b3a9a6a1",
+          "kind": "edition",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/reference/compound_stmts.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/reference/executionmodel.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/reference/simple_stmts.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "ca48fce643444a08802cc3a8dcb31649",
+          "kind": "host",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/using/windows.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/using/mac.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/using/configure.rst",
+            "https://peps.python.org/pep-0011/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "a9a6d56ca0504c0782b623040f6720e8",
+          "kind": "bundle",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/library/index.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Tools/msi",
+            "https://github.com/python/cpython/blob/v3.12.0/PC/layout",
+            "https://github.com/python/cpython/blob/v3.12.0/Mac/BuildScript",
+            "https://github.com/python/cpython/blob/v3.12.0/Lib",
+            "https://github.com/python/cpython/blob/v3.12.0/Modules/Setup.stdlib.in",
+            "https://github.com/python/cpython/blob/v3.12.0/PC/layout/main.py",
+            "https://github.com/python/cpython/blob/v3.12.0/Tools/msi/msi.props",
+            "https://github.com/python/cpython/blob/v3.12.0/Mac/BuildScript/build-installer.py"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "6fc329544fba4f6bb889303a7ef3c485",
+          "kind": "lifecycle",
+          "search": [
+            "https://peps.python.org/pep-0693/",
+            "https://peps.python.org/pep-0719/",
+            "https://devguide.python.org/versions/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "1a2286fca16143cb947d4d373946f56c",
+          "kind": "change",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/whatsnew/3.12.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Misc/NEWS.d",
+            "https://peps.python.org/pep-0594/",
+            "https://github.com/python/cpython/commits/v3.12.0/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/commits/3.12/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/commits/3.12/Doc/library/sys.rst",
+            "https://github.com/python/peps/commits/main/peps/pep-0011.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "582406ffd06d47bfb91e5c8aedb0abfc",
+          "kind": "rights",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/LICENSE",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/license.rst",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/copyright.rst",
+            "https://www.python.org/about/legal/",
+            "https://docs.python.org/release/3.12.0/license.html"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "2b236a8d970b40229b4a3ddc25ff0b41",
+          "kind": "implementation",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.12.0/Modules/main.c",
+            "https://github.com/python/cpython/blob/v3.12.0/Python/initconfig.c",
+            "https://github.com/python/cpython/blob/v3.12.0/Lib/runpy.py",
+            "https://github.com/python/cpython/blob/v3.12.0/configure.ac",
+            "https://github.com/python/cpython/blob/v3.12.0/PCbuild/pythoncore.vcxproj",
+            "https://github.com/python/cpython/blob/v3.12.0/Lib/test/test_cmd_line.py",
+            "https://github.com/python/cpython/blob/v3.12.0/Doc/howto/free-threading-python.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        }
+      ]
+    },
+    {
+      "id": "9d6f87c469284de2855dbed1bb51801d",
+      "cohort": "a2d1405c0bed4a788f4055fef1bb9847",
+      "proposed_version": "3.13.0",
+      "tag": "v3.13.0",
+      "status": "unexamined",
+      "reason": "Preselected adjacent release question. Confirm identity, chronology, completeness and authority.",
+      "sources": [
+        {
+          "id": "e5aad37cc93e4fd39a1a6f281c4d184f",
+          "kind": "release",
+          "search": [
+            "https://www.python.org/downloads/",
+            "https://www.python.org/downloads/release/python-3130/",
+            "https://www.python.org/ftp/python/3.13.0/",
+            "https://github.com/python/cpython/releases/tag/v3.13.0",
+            "https://www.python.org/api/v2/downloads/release/",
+            "https://www.python.org/api/v2/downloads/release_file/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "6ac05ef942c94c1b852945d4c19a6842",
+          "kind": "manual",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/library/sys.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/library/runpy.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/library/__main__.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "543bd48edee943279d25966da5639a5b",
+          "kind": "edition",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/reference/compound_stmts.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/reference/executionmodel.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/reference/simple_stmts.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "b92656fd3f6741c2bcb204d3f9eedc5f",
+          "kind": "host",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/using/windows.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/using/mac.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/using/configure.rst",
+            "https://peps.python.org/pep-0011/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "d89d9cf175d242f49620793c1dee5acd",
+          "kind": "bundle",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/library/index.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Tools/msi",
+            "https://github.com/python/cpython/blob/v3.13.0/PC/layout",
+            "https://github.com/python/cpython/blob/v3.13.0/Mac/BuildScript",
+            "https://github.com/python/cpython/blob/v3.13.0/Lib",
+            "https://github.com/python/cpython/blob/v3.13.0/Modules/Setup.stdlib.in",
+            "https://github.com/python/cpython/blob/v3.13.0/PC/layout/main.py",
+            "https://github.com/python/cpython/blob/v3.13.0/Tools/msi/msi.props",
+            "https://github.com/python/cpython/blob/v3.13.0/Mac/BuildScript/build-installer.py"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "cec5ee411f7b4a9daa0daaa8f43f7372",
+          "kind": "lifecycle",
+          "search": [
+            "https://peps.python.org/pep-0693/",
+            "https://peps.python.org/pep-0719/",
+            "https://devguide.python.org/versions/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "346d484b0cef4355a517667ab2900abe",
+          "kind": "change",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/whatsnew/3.13.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Misc/NEWS.d",
+            "https://peps.python.org/pep-0594/",
+            "https://github.com/python/cpython/commits/v3.13.0/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/commits/3.13/Doc/using/cmdline.rst",
+            "https://github.com/python/cpython/commits/3.13/Doc/library/sys.rst",
+            "https://github.com/python/peps/commits/main/peps/pep-0011.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "585f0134b06b4cdcba4cf7723817f708",
+          "kind": "rights",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/LICENSE",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/license.rst",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/copyright.rst",
+            "https://www.python.org/about/legal/",
+            "https://docs.python.org/release/3.13.0/license.html"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "a31a22162d0741c6a6106f7cd4e27ee3",
+          "kind": "implementation",
+          "search": [
+            "https://github.com/python/cpython/blob/v3.13.0/Modules/main.c",
+            "https://github.com/python/cpython/blob/v3.13.0/Python/initconfig.c",
+            "https://github.com/python/cpython/blob/v3.13.0/Lib/runpy.py",
+            "https://github.com/python/cpython/blob/v3.13.0/configure.ac",
+            "https://github.com/python/cpython/blob/v3.13.0/PCbuild/pythoncore.vcxproj",
+            "https://github.com/python/cpython/blob/v3.13.0/Lib/test/test_cmd_line.py",
+            "https://github.com/python/cpython/blob/v3.13.0/Doc/howto/free-threading-python.rst"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        }
+      ]
+    },
+    {
+      "id": "571d4da3129d4491bf61b3f3babaf996",
+      "cohort": "55de0526923146f8890cc1459d1f382b",
+      "proposed_version": "22.11.0",
+      "tag": "v22.11.0",
+      "status": "unexamined",
+      "reason": "Preselected adjacent release question. Confirm identity, chronology, completeness and authority.",
+      "sources": [
+        {
+          "id": "677661d8235b4aca9b86124f5572d427",
+          "kind": "release",
+          "search": [
+            "https://nodejs.org/dist/index.json",
+            "https://nodejs.org/dist/v22.11.0/",
+            "https://nodejs.org/dist/v22.11.0/SHASUMS256.txt",
+            "https://github.com/nodejs/node/releases/tag/v22.11.0",
+            "https://nodejs.org/dist/v22.11.0/SHASUMS256.txt.asc",
+            "https://nodejs.org/dist/v22.11.0/SHASUMS256.txt.sig"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "f84e2ca7ec9a40578b2efcf82d97df8d",
+          "kind": "manual",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/cli.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/modules.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/esm.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/packages.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/process.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "46b9d8559b974117a8d2294748168e43",
+          "kind": "edition",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/esm.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/modules.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/deps/v8/include/v8-version.h",
+            "https://tc39.es/ecma262/2023/",
+            "https://tc39.es/ecma262/2024/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "51b1784712fb433daf1dbee3191e15ca",
+          "kind": "host",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/BUILDING.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/contributing/maintaining/maintaining-platforms.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "7123c2a8b2144a91a0bbbaa3e4846ccb",
+          "kind": "bundle",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/all.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/lib",
+            "https://github.com/nodejs/node/blob/v22.11.0/node.gyp",
+            "https://github.com/nodejs/node/blob/v22.11.0/deps/npm/package.json",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/sqlite.md",
+            "https://github.com/nodejs/node/blob/v22.11.0/tools/install.py",
+            "https://github.com/nodejs/node/blob/v22.11.0/tools/msvs/msi/nodemsi/product.wxs",
+            "https://github.com/nodejs/node/blob/v22.11.0/tools/osx-pkg.pmdoc/index.xml",
+            "https://github.com/nodejs/node/blob/v22.11.0/Makefile"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "e8e510b1af2e4a5bad5df4ad8dcf99a1",
+          "kind": "lifecycle",
+          "search": [
+            "https://github.com/nodejs/Release",
+            "https://github.com/nodejs/Release/commits/main/schedule.json",
+            "https://nodejs.org/en/about/previous-releases"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "28e28f5dc451487795246ef7b4e32e9b",
+          "kind": "change",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/changelogs/CHANGELOG_V22.md",
+            "https://github.com/nodejs/node/commits/v22.11.0/doc/api/modules.md",
+            "https://nodejs.org/en/blog/release/v22.11.0",
+            "https://github.com/nodejs/node/commits/v22.x/doc/api/modules.md",
+            "https://github.com/nodejs/node/commits/v22.x/doc/api/cli.md",
+            "https://github.com/nodejs/node/commits/v22.x/BUILDING.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "c08824907f3d4da7a09ab8f13988a085",
+          "kind": "rights",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/LICENSE",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc",
+            "https://github.com/nodejs/node/blob/v22.11.0/deps/npm/LICENSE",
+            "https://github.com/nodejs/nodejs.org/blob/main/LICENSE",
+            "https://github.com/nodejs/node/blob/v22.11.0/deps/v8/LICENSE"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "3e8ea734b55642b18992cb7f5f0d095b",
+          "kind": "implementation",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.11.0/src/node_options.cc",
+            "https://github.com/nodejs/node/blob/v22.11.0/lib/internal/modules/cjs/loader.js",
+            "https://github.com/nodejs/node/blob/v22.11.0/lib/internal/modules/esm/loader.js",
+            "https://github.com/nodejs/node/blob/v22.11.0/lib/internal/main/eval_string.js",
+            "https://github.com/nodejs/node/blob/v22.11.0/configure.py",
+            "https://github.com/nodejs/node/blob/v22.11.0/test/parallel/test-require-module.js",
+            "https://github.com/nodejs/node/blob/v22.11.0/doc/api/cli.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        }
+      ]
+    },
+    {
+      "id": "a6c34e81515440f78bf8c7c71c980c67",
+      "cohort": "55de0526923146f8890cc1459d1f382b",
+      "proposed_version": "22.12.0",
+      "tag": "v22.12.0",
+      "status": "unexamined",
+      "reason": "Preselected adjacent release question. Confirm identity, chronology, completeness and authority.",
+      "sources": [
+        {
+          "id": "2aaba6a7a7fe496599fe1a3e2b92b73f",
+          "kind": "release",
+          "search": [
+            "https://nodejs.org/dist/index.json",
+            "https://nodejs.org/dist/v22.12.0/",
+            "https://nodejs.org/dist/v22.12.0/SHASUMS256.txt",
+            "https://github.com/nodejs/node/releases/tag/v22.12.0",
+            "https://nodejs.org/dist/v22.12.0/SHASUMS256.txt.asc",
+            "https://nodejs.org/dist/v22.12.0/SHASUMS256.txt.sig"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "d008a1467415452ea6d9447e7852bb71",
+          "kind": "manual",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/cli.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/modules.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/esm.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/packages.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/process.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "aa3434d4ec444c8a984ed600aceab970",
+          "kind": "edition",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/esm.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/modules.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/deps/v8/include/v8-version.h",
+            "https://tc39.es/ecma262/2023/",
+            "https://tc39.es/ecma262/2024/"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "95a94b6fcbfa4d8f9b4a7cbf5dcbd44b",
+          "kind": "host",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/BUILDING.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/contributing/maintaining/maintaining-platforms.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "ac3fbcc450d74beebda334db0ef8b168",
+          "kind": "bundle",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/all.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/lib",
+            "https://github.com/nodejs/node/blob/v22.12.0/node.gyp",
+            "https://github.com/nodejs/node/blob/v22.12.0/deps/npm/package.json",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/sqlite.md",
+            "https://github.com/nodejs/node/blob/v22.12.0/tools/install.py",
+            "https://github.com/nodejs/node/blob/v22.12.0/tools/msvs/msi/nodemsi/product.wxs",
+            "https://github.com/nodejs/node/blob/v22.12.0/tools/osx-pkg.pmdoc/index.xml",
+            "https://github.com/nodejs/node/blob/v22.12.0/Makefile"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "084c787b93df4fe69a6b1e4cd7dca4eb",
+          "kind": "lifecycle",
+          "search": [
+            "https://github.com/nodejs/Release",
+            "https://github.com/nodejs/Release/commits/main/schedule.json",
+            "https://nodejs.org/en/about/previous-releases"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "f18bd3b473e44fbda7f73d0e95f00dd6",
+          "kind": "change",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/changelogs/CHANGELOG_V22.md",
+            "https://github.com/nodejs/node/commits/v22.12.0/doc/api/modules.md",
+            "https://nodejs.org/en/blog/release/v22.12.0",
+            "https://github.com/nodejs/node/commits/v22.x/doc/api/modules.md",
+            "https://github.com/nodejs/node/commits/v22.x/doc/api/cli.md",
+            "https://github.com/nodejs/node/commits/v22.x/BUILDING.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "cf8ededcac60485db0fc8ed4c88e8209",
+          "kind": "rights",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/LICENSE",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc",
+            "https://github.com/nodejs/node/blob/v22.12.0/deps/npm/LICENSE",
+            "https://github.com/nodejs/nodejs.org/blob/main/LICENSE",
+            "https://github.com/nodejs/node/blob/v22.12.0/deps/v8/LICENSE"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        },
+        {
+          "id": "250c25b7869348b480cb282585bc710b",
+          "kind": "implementation",
+          "search": [
+            "https://github.com/nodejs/node/blob/v22.12.0/src/node_options.cc",
+            "https://github.com/nodejs/node/blob/v22.12.0/lib/internal/modules/cjs/loader.js",
+            "https://github.com/nodejs/node/blob/v22.12.0/lib/internal/modules/esm/loader.js",
+            "https://github.com/nodejs/node/blob/v22.12.0/lib/internal/main/eval_string.js",
+            "https://github.com/nodejs/node/blob/v22.12.0/configure.py",
+            "https://github.com/nodejs/node/blob/v22.12.0/test/parallel/test-require-module.js",
+            "https://github.com/nodejs/node/blob/v22.12.0/doc/api/cli.md"
+          ],
+          "status": "unexamined",
+          "reason": "Release-specific search lead. Confirm publisher, revision and scope before use."
+        }
+      ]
+    }
+  ],
+  "authority_classes": {
+    "release": "Check publisher identity, release order, release notes, build inventory, archive metadata and replacements.",
+    "manual": "Establish documented launch forms and option precedence in the exact release manual.",
+    "edition": "Check language edition, documented exceptions, provisional features and governing references.",
+    "host": "Inspect deployment support, minimum versions, ABI, processor and distribution restrictions.",
+    "bundle": "Reconcile the documented inventory, distribution recipe and shipped modules by build.",
+    "lifecycle": "Compare publisher maintenance policy, effective dates and corrections with platform support.",
+    "change": "Find changed defaults, removals and corrections in both directions across the pair.",
+    "rights": "Determine reuse rights for each artifact, linked manual, generated page, embedded work and correction.",
+    "implementation": "Inspect the entry dispatcher, configuration defaults, build options, dependency versions and profile-specific tests. Trace the selected artifact back to its build."
+  },
+  "axes": [
+    "build",
+    "language-edition",
+    "mode",
+    "host",
+    "feature"
+  ],
+  "extra_dimensions": [
+    "distribution-profile",
+    "configuration",
+    "library",
+    "lifecycle-event",
+    "effective-time",
+    "authority-revision",
+    "peer-revision",
+    "host-version",
+    "host-architecture",
+    "host-abi",
+    "binary-architecture",
+    "execution-path",
+    "configuration-revision",
+    "translation-revision"
+  ],
+  "mandatory_peers": {
+    "language-index": "edition and execution semantics",
+    "platform-index": "supported host environment",
+    "software-index": "product, release and build"
+  },
+  "conditional_peers": {
+    "computer-architecture-index": "processor mechanism",
+    "computing-concept-index": "execution concept",
+    "specification-index": "execution specification"
+  },
+  "downstream": {
+    "integration-index": "endpoint prerequisites",
+    "observation-index": "engine mode for comparable series",
+    "software-atlas": "runtime behavior in scenario comparisons"
+  },
+  "challenge_sources": [
+    {
+      "id": "af5317cb5edd4785a1e197633505b280",
+      "purpose": "Different product carrying a similarly named engine or component. Trace the actual component before proposing an alias.",
+      "search": [
+        "https://github.com/electron/electron/releases/tag/v33.0.0",
+        "https://github.com/electron/electron/blob/v33.0.0/DEPS"
+      ],
+      "key": "component",
+      "cohorts": [
+        "N"
+      ],
+      "questions": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "d5e298c8af9c4ba4b95e0873a1219514",
+      "purpose": "Reconcile platform maintenance with runtime support independently for each applicable host.",
+      "search": [
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+        "https://support.apple.com/en-us/100100",
+        "https://ubuntu.com/about/release-cycle"
+      ],
+      "key": "platform-dates",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "questions": [
+        "H1",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "dc09e54697584ef2b794ff88597a534a",
+      "purpose": "Test whether a Python compatibility label conflates a different implementation and build.",
+      "search": [
+        "https://www.pypy.org/download.html",
+        "https://downloads.python.org/pypy/versions.json"
+      ],
+      "key": "alternate-provider",
+      "cohorts": [
+        "P"
+      ],
+      "questions": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "cece8a2347764b09bc8be0f98179bd3c",
+      "purpose": "Check translation mode, supported host and binary pairs, exclusions and activation conditions with each platform owner.",
+      "search": [
+        "https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment",
+        "https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation",
+        "https://learn.microsoft.com/en-us/windows/arm/overview"
+      ],
+      "key": "translator",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "questions": [
+        "H1",
+        "H3",
+        "M5"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "f5a853a2ac5e4c2a887533a27baf9313",
+      "purpose": "Resolve the documented instruction or architecture prerequisite against a processor manual for that revision. Look for counterexamples involving translation or absent extensions.",
+      "search": [
+        "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+        "https://developer.arm.com/documentation/ddi0487/ka/",
+        "https://developer.arm.com/Architectures/A-Profile%20Architecture"
+      ],
+      "key": "processor",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "questions": [
+        "H3"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "cb6eddfab47d436a833b05d33ae39a07",
+      "purpose": "Check the relevant ABI, version and process architecture with the host or ABI owner.",
+      "search": [
+        "https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention",
+        "https://developer.apple.com/documentation/apple-silicon/addressing-architectural-differences-in-your-macos-code",
+        "https://github.com/ARM-software/abi-aa/releases"
+      ],
+      "key": "host-abi",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "questions": [
+        "H1",
+        "H3"
+      ],
+      "status": "unexamined"
+    },
+    {
+      "id": "07b747e911684daaa729708333d794a1",
+      "purpose": "Compare release families, ABI promises and platform lifetimes. Check the corresponding Linux distribution instead of assigning its lifetime from libc.",
+      "search": [
+        "https://sourceware.org/glibc/wiki/Release",
+        "https://musl.libc.org/releases.html",
+        "https://www.alpinelinux.org/releases/",
+        "https://www.kernel.org/releases.html"
+      ],
+      "key": "libc",
+      "cohorts": [
+        "N"
+      ],
+      "questions": [
+        "H1",
+        "H2",
+        "H3",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "status": "unexamined"
+    }
+  ],
+  "pair_probe": {
+    "id": "argv-at-entry",
+    "leads": [
+      "a2c27c4cc5c941fcaf1172fb5cae6c09",
+      "9d6f87c469284de2855dbed1bb51801d"
+    ],
+    "modes": [
+      "-c command",
+      "-m module"
+    ],
+    "phase": "first instruction in the selected user code",
+    "other_phases": [
+      "module search",
+      "package entry",
+      "failure before launch",
+      "stdin invocation"
+    ],
+    "feature": "argv[0]",
+    "authority": [
+      "release",
+      "manual",
+      "change",
+      "rights"
+    ],
+    "predicate": "execute",
+    "category": "documented",
+    "modality": "descriptive",
+    "claim_risks": [
+      "compatibility"
+    ],
+    "operation": "entry-argument",
+    "expected_outcomes": null
+  },
+  "families": [
+    {
+      "id": "L",
+      "name": "Language binding",
+      "questions": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Platform and host constraints",
+      "questions": [
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Software release identity",
+      "questions": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Execution modes and features",
+      "questions": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Bundled libraries",
+      "questions": [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    },
+    {
+      "id": "W",
+      "name": "Support windows and incompatibilities",
+      "questions": [
+        "W1",
+        "W2",
+        "W3"
+      ]
+    }
+  ],
+  "operations": {
+    "lookup": {
+      "kind": "get",
+      "inputs": [
+        "id:str"
+      ],
+      "out": "record",
+      "predicates": [
+        "identity"
+      ]
+    },
+    "find": {
+      "kind": "search",
+      "inputs": [
+        "query:str"
+      ],
+      "out": "ordered IDs",
+      "predicates": [
+        "identity"
+      ]
+    },
+    "contrast": {
+      "kind": "compare",
+      "inputs": [
+        "left:str",
+        "right:str"
+      ],
+      "out": "field values and nullable equality",
+      "predicates": [
+        "identity",
+        "execute",
+        "bundled-library"
+      ]
+    },
+    "sources": {
+      "kind": "traverse",
+      "inputs": [
+        "id:str"
+      ],
+      "out": "binding targets and resolution",
+      "predicates": [
+        "identity",
+        "execute"
+      ],
+      "relation": "binds-to"
+    },
+    "prerequisites": {
+      "kind": "dependencies",
+      "inputs": [
+        "id:str"
+      ],
+      "out": "ordered local prerequisites",
+      "predicates": [
+        "identity",
+        "execute"
+      ],
+      "relation": "requires-local"
+    },
+    "execute": {
+      "kind": "rule",
+      "inputs": [
+        "id:str",
+        "product:str",
+        "build:str",
+        "edition:str",
+        "host:str",
+        "mode:str",
+        "profile:str",
+        "feature:str",
+        "day:int",
+        "configuration:str"
+      ],
+      "out": "nullable bool",
+      "predicates": [
+        "identity",
+        "execute"
+      ]
+    },
+    "entry-argument": {
+      "kind": "rule",
+      "inputs": [
+        "id:str",
+        "mode:str",
+        "phase:str"
+      ],
+      "out": "nullable string",
+      "predicates": [
+        "execute"
+      ]
+    },
+    "bundled-library": {
+      "kind": "rule",
+      "inputs": [
+        "id:str",
+        "library:str",
+        "profile:str",
+        "day:int",
+        "build:str",
+        "revision:str",
+        "host:str",
+        "configuration:str"
+      ],
+      "out": "nullable bool",
+      "predicates": [
+        "identity",
+        "bundled-library",
+        "execute"
+      ]
+    },
+    "support-window": {
+      "kind": "rule",
+      "inputs": [
+        "id:str",
+        "host:str",
+        "day:int"
+      ],
+      "out": "nullable bool",
+      "predicates": [
+        "identity",
+        "execute"
+      ]
+    },
+    "eligible": {
+      "kind": "filter",
+      "inputs": [
+        "edition:str",
+        "host:str",
+        "mode:str",
+        "feature:str",
+        "day:int",
+        "library:str",
+        "requireLibrary:bool",
+        "configuration:str"
+      ],
+      "out": "match, exclude and unresolved ID lists",
+      "predicates": [
+        "identity",
+        "execute",
+        "bundled-library"
+      ]
+    },
+    "rank-targets": {
+      "kind": "rank",
+      "inputs": [
+        "edition:str",
+        "host:str",
+        "mode:str",
+        "feature:str",
+        "day:int",
+        "preferredProfile:str",
+        "library:str",
+        "requireLibrary:bool",
+        "configuration:str"
+      ],
+      "out": "scored IDs, ties, exclusions and gaps",
+      "predicates": [
+        "identity",
+        "execute",
+        "bundled-library"
+      ]
+    },
+    "compose-contract": {
+      "kind": "compose",
+      "inputs": [
+        "id:str",
+        "edition:str",
+        "host:str",
+        "mode:str",
+        "feature:str",
+        "library:str",
+        "day:int",
+        "requireLibrary:bool",
+        "configuration:str"
+      ],
+      "out": "parts, exclusions and nullable text",
+      "predicates": [
+        "identity",
+        "execute",
+        "bundled-library"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "L1",
+      "cohorts": [
+        "P"
+      ],
+      "decision": "Can a script using type parameter defaults move to the earlier Python edition on the same host and build profile?",
+      "authority": [
+        "edition",
+        "manual",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "contrast",
+        "eligible"
+      ],
+      "alternatives": [
+        "3.12 grammar",
+        "3.13 grammar",
+        "same release with a different requested edition"
+      ],
+      "criterion": "Report a proven edition conflict with both edition IDs. Preserve an unresolved binding if only marketing or an example is available.",
+      "conditional_peer_tests": [
+        "specification-index"
+      ]
+    },
+    {
+      "id": "L2",
+      "cohorts": [
+        "N"
+      ],
+      "decision": "Can an import with attributes use the selected loader and requested edition?",
+      "authority": [
+        "edition",
+        "manual",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "contrast"
+      ],
+      "alternatives": [
+        "2023 edition",
+        "2024 edition",
+        "loader option absent"
+      ],
+      "criterion": "Separate the language rule from documented loader acceptance, restrictions and experimental status. Never infer complete edition conformance.",
+      "conditional_peer_tests": [
+        "specification-index"
+      ]
+    },
+    {
+      "id": "L3",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Does a request for a module refer to a language construct or the launcher's entry convention?",
+      "authority": [
+        "edition",
+        "manual",
+        "implementation"
+      ],
+      "operations": [
+        "sources",
+        "prerequisites",
+        "compose-contract"
+      ],
+      "alternatives": [
+        "language definition",
+        "loader entry point",
+        "unresolved homonym"
+      ],
+      "criterion": "Require a scoped concept and direction for each mapping. Shared spelling cannot establish interchangeable behavior.",
+      "conditional_peer_tests": [
+        "computing-concept-index"
+      ]
+    },
+    {
+      "id": "H1",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Which build can run on this OS release, architecture, ABI and deployment profile?",
+      "authority": [
+        "host",
+        "release",
+        "manual",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "eligible"
+      ],
+      "alternatives": [
+        "published host tuple",
+        "change ABI only",
+        "unknown ABI"
+      ],
+      "criterion": "Keep explicit incompatibility separate from an unlisted tuple. Report host and build failures independently.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "H2",
+      "cohorts": [
+        "N"
+      ],
+      "decision": "Does the Linux build meet this deployment's documented libc minimum?",
+      "authority": [
+        "host",
+        "release",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "eligible"
+      ],
+      "alternatives": [
+        "one patch below",
+        "at minimum",
+        "one patch above",
+        "alternate libc family"
+      ],
+      "criterion": "Use ordered numeric components within a documented version scheme. A satisfied minimum does not settle other requirements.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "H3",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Can native and translated builds share a processor requirement?",
+      "authority": [
+        "host",
+        "release",
+        "manual",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "sources"
+      ],
+      "alternatives": [
+        "native",
+        "translation layer",
+        "instruction prerequisite withheld"
+      ],
+      "criterion": "Bind the mechanism if invoked. An OS or ISA label alone cannot prove a translated or native path.",
+      "conditional_peer_tests": [
+        "computer-architecture-index"
+      ]
+    },
+    {
+      "id": "S1",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Which product and build does an installer label identify?",
+      "authority": [
+        "release",
+        "bundle",
+        "implementation"
+      ],
+      "operations": [
+        "lookup",
+        "find",
+        "contrast",
+        "execute"
+      ],
+      "alternatives": [
+        "exact product and digest",
+        "same engine label in another product",
+        "component with independent version"
+      ],
+      "criterion": "Preserve ambiguous hits. Require exact provenance before linking an embedded engine to a standalone build.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "S2",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Which stable target ID survives a rename or a second distribution container?",
+      "authority": [
+        "release",
+        "change",
+        "bundle",
+        "implementation"
+      ],
+      "operations": [
+        "lookup",
+        "find",
+        "sources"
+      ],
+      "alternatives": [
+        "byte-identical mirror",
+        "repacked installer",
+        "renamed or split target"
+      ],
+      "criterion": "Resolve aliases only with evidence. Preserve distinct container origins and split history. A matching name or version cannot merge builds.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "S3",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Can the previous release reproduce a result after a packaging or default change?",
+      "authority": [
+        "release",
+        "change",
+        "manual",
+        "implementation"
+      ],
+      "operations": [
+        "contrast",
+        "prerequisites",
+        "compose-contract"
+      ],
+      "alternatives": [
+        "older to newer",
+        "newer to older",
+        "different build with the same release label"
+      ],
+      "criterion": "Compare each direction and carry differences, disputed lineage and missing prerequisite revisions into the explanation.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "M1",
+      "cohorts": [
+        "P"
+      ],
+      "decision": "How should the launcher identify the program to user code on entry?",
+      "authority": [
+        "manual",
+        "change",
+        "release",
+        "implementation"
+      ],
+      "operations": [
+        "entry-argument",
+        "contrast"
+      ],
+      "alternatives": [
+        "command string",
+        "module by name",
+        "module lookup",
+        "package",
+        "stdin"
+      ],
+      "criterion": "Check the entry phase and separate a transient value from a documented value at entry. Do not infer an absolute path from an example.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "M2",
+      "cohorts": [
+        "P"
+      ],
+      "decision": "Can a file, directory, zip entry and interactive invocation share an entry namespace?",
+      "authority": [
+        "manual",
+        "edition",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "compose-contract"
+      ],
+      "alternatives": [
+        "path",
+        "directory or zip",
+        "piped input",
+        "interactive or inspect transition"
+      ],
+      "criterion": "Split the modes and check entry conditions individually. Record missing entry points and terminal-dependent behavior.",
+      "conditional_peer_tests": [
+        "computing-concept-index"
+      ]
+    },
+    {
+      "id": "M3",
+      "cohorts": [
+        "N"
+      ],
+      "decision": "Can this synchronous caller load the requested module graph?",
+      "authority": [
+        "manual",
+        "edition",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "contrast",
+        "eligible"
+      ],
+      "alternatives": [
+        "synchronous graph",
+        "top-level await in dependency",
+        "different release or flag"
+      ],
+      "criterion": "Check transitive conditions, default flags and documented errors separately in each release.",
+      "conditional_peer_tests": [
+        "computing-concept-index",
+        "specification-index"
+      ]
+    },
+    {
+      "id": "M4",
+      "cohorts": [
+        "N"
+      ],
+      "decision": "Which interpretation governs this source text?",
+      "authority": [
+        "manual",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "execute",
+        "eligible"
+      ],
+      "alternatives": [
+        "file suffix",
+        "package type",
+        "eval input type",
+        "piped input type",
+        "contradictory choices"
+      ],
+      "criterion": "Require an explicit precedence rule for the actual mode. Preserve invalid combinations and any unresolved branch.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "M5",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Can two profiles with the same release label be substituted on a host when a feature is disabled?",
+      "authority": [
+        "host",
+        "manual",
+        "release",
+        "change",
+        "implementation",
+        "lifecycle",
+        "bundle"
+      ],
+      "operations": [
+        "execute",
+        "rank-targets"
+      ],
+      "alternatives": [
+        "enabled by default",
+        "available with option",
+        "compiled out",
+        "conflicting mode evidence"
+      ],
+      "criterion": "A mode-specific guarantee requires an exact build and effective configuration. Keep independently decisive failures when another field is unknown.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "B1",
+      "cohorts": [
+        "P"
+      ],
+      "decision": "Can an application rely on the distributor supplying a module across the upgrade?",
+      "authority": [
+        "bundle",
+        "change",
+        "manual",
+        "implementation"
+      ],
+      "operations": [
+        "bundled-library",
+        "contrast"
+      ],
+      "alternatives": [
+        "audioop by release",
+        "external copy on search path",
+        "tomllib comparison"
+      ],
+      "criterion": "Establish any removal from explicit release and package evidence. External resolution never changes bundle membership.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "B2",
+      "cohorts": [
+        "P"
+      ],
+      "decision": "Which installation profile provides an optional module and its native dependencies?",
+      "authority": [
+        "bundle",
+        "host",
+        "release",
+        "implementation"
+      ],
+      "operations": [
+        "bundled-library",
+        "prerequisites"
+      ],
+      "alternatives": [
+        "full installer",
+        "embeddable archive",
+        "optional feature deselected",
+        "tkinter or sqlite3"
+      ],
+      "criterion": "Keep shipped, installed, importable and usable states separate and preserve component prerequisites.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "B3",
+      "cohorts": [
+        "N"
+      ],
+      "decision": "Does an entry in the distribution correspond to a built-in module, an optional feature or another executable?",
+      "authority": [
+        "bundle",
+        "manual",
+        "change",
+        "implementation"
+      ],
+      "operations": [
+        "bundled-library",
+        "sources"
+      ],
+      "alternatives": [
+        "node:fs",
+        "node:sqlite with option varied",
+        "node:test",
+        "npm executable"
+      ],
+      "criterion": "Distinguish a built-in from a packaged tool and a separately installed package. Document effective flags before use.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "W1",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Is deployment still supported on the last applicable host date?",
+      "authority": [
+        "lifecycle",
+        "host",
+        "change",
+        "bundle",
+        "manual"
+      ],
+      "operations": [
+        "support-window",
+        "execute",
+        "bundled-library"
+      ],
+      "alternatives": [
+        "day before end",
+        "at end",
+        "day after end",
+        "host binding withdrawn"
+      ],
+      "criterion": "Intersect documented intervals only when date granularity and inclusivity align. Keep an expired interval distinct from a missing host.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "W2",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Can the service stay on a supported line when its exact patch or host has been superseded?",
+      "authority": [
+        "release",
+        "lifecycle",
+        "host",
+        "change",
+        "bundle",
+        "manual"
+      ],
+      "operations": [
+        "support-window",
+        "rank-targets"
+      ],
+      "alternatives": [
+        "planned end",
+        "revised effective end",
+        "line maintenance without patch commitment",
+        "platform retired"
+      ],
+      "criterion": "Preserve announcement and effective dates and separate host, line and build support. Withhold an exact answer from line-only evidence.",
+      "conditional_peer_tests": []
+    },
+    {
+      "id": "W3",
+      "cohorts": [
+        "P",
+        "N"
+      ],
+      "decision": "Which deployment can the integrator choose when requirements disagree?",
+      "authority": [
+        "host",
+        "lifecycle",
+        "manual",
+        "bundle",
+        "implementation",
+        "change"
+      ],
+      "operations": [
+        "execute",
+        "eligible",
+        "rank-targets",
+        "compose-contract",
+        "bundled-library",
+        "support-window"
+      ],
+      "alternatives": [
+        "eligible alternatives tied",
+        "mode disabled plus missing library",
+        "expired premise",
+        "withdrawn host"
+      ],
+      "criterion": "Exclude known failures with every reason. Preserve ungraded alternatives and ties. Decline composition on required gaps and conflicting evidence.",
+      "conditional_peer_tests": []
+    }
+  ],
+  "controls": {
+    "per_operation": [
+      "positive",
+      "explicit-negative",
+      "boundary",
+      "equality",
+      "omitted",
+      "ambiguous",
+      "conflict",
+      "counterexample",
+      "unsupported",
+      "reordered",
+      "interrupted",
+      "withdrawn",
+      "stale",
+      "historical",
+      "valid-from",
+      "before-expiry",
+      "at-expiry",
+      "after-expiry",
+      "invalidated"
+    ],
+    "per_peer": [
+      "compatible",
+      "missing",
+      "incompatible",
+      "stale",
+      "withdrawn",
+      "replaced",
+      "wrong-digest",
+      "wrong-rights",
+      "unrelated-peer-absent",
+      "valid-from",
+      "before-expiry",
+      "at-expiry",
+      "after-expiry",
+      "invalidated"
+    ],
+    "per_build": [
+      "native profile",
+      "host substitution",
+      "version boundary",
+      "changed mode",
+      "disabled feature",
+      "distribution variant",
+      "external overlay",
+      "support end",
+      "translated path",
+      "different host architecture",
+      "support start",
+      "component removal"
+    ],
+    "integrity": [
+      "unknown field",
+      "unknown kind",
+      "unsupported interpreter",
+      "invalid date",
+      "mismatched artifact",
+      "evidence absent",
+      "impossible constraint",
+      "dependency cycle",
+      "altered trust decision",
+      "lineage split",
+      "alias collision",
+      "branch reversal",
+      "compatible record and rule addition",
+      "mixed edition",
+      "reversed roles",
+      "inconsistent input",
+      "missing prerequisite",
+      "expired approval",
+      "historical receipt presented as current"
+    ]
+  },
+  "denominators": {
+    "discovery": "All source paths and newly identified first-party notices, releases and artifacts including gaps and excluded inputs.",
+    "inventory": "Unique publisher, release, archive entry, revision and digest if known. Keep unresolved rows with their origin keys.",
+    "build": "Publisher, product release, binary payload, architecture slice, distribution and install profile. Merge only proven duplicates with an explicit crosswalk.",
+    "population": "Union of declared host profiles and every discovered deployment row, crossed per cohort with builds, language requests, modes and features. Retain contradictory, unsupported and impossible tuples with reason.",
+    "depth": "Per population tuple, expand applicable configuration, library, lifecycle event and time probes by question. Use a distinct missing dimension marker for discovery gaps.",
+    "tests": "Operation by branch by control and applicable peer by consumer question by peer control. Add unseen cases to counts and report ungraded separately.",
+    "trials": "Count every planned release, build and host comparison and applicable trial case per configuration. Keep skipped or unreachable rows visible and ungraded. Paired comparisons report matched and unmatched counts.",
+    "clocks": "Count support and validity probes separately by original boundary, time unit, clock and revision. Preserve untestable endpoints as gaps.",
+    "breakdowns": "Report distinct identities, mode, profile and feature counts separately, then pairwise and three-way interactions by release. Retain the five-axis matrix, six families, seven coverage dimensions, all raw leads and unavailable relations."
+  },
+  "dispositions": [
+    "pending",
+    "included",
+    "duplicate",
+    "inaccessible",
+    "contested",
+    "rejected",
+    "out-of-scope"
+  ],
+  "depth_states": [
+    "unexamined",
+    "examined",
+    "insufficient",
+    "inapplicable",
+    "conflicting",
+    "refuted",
+    "supported",
+    "superseded"
+  ],
+  "review_order": [
+    "independent omission challenge",
+    "inventory lock",
+    "research",
+    "fresh independent source review",
+    "independent operation oracle",
+    "independent consumer replay",
+    "protected decision"
+  ],
+  "capture": {
+    "status": "required-before-evidence",
+    "inventory_order": [
+      "cohort",
+      "release",
+      "entry",
+      "revision",
+      "payload",
+      "profile",
+      "architecture",
+      "language-edition",
+      "mode",
+      "host",
+      "feature"
+    ],
+    "source_registration": [
+      "title",
+      "publisher",
+      "edition",
+      "publication-date",
+      "revision",
+      "origin",
+      "locator",
+      "retrieval",
+      "reuse",
+      "preservation",
+      "sha256-if-available",
+      "supersession"
+    ],
+    "verification": [
+      "authenticity",
+      "integrity",
+      "relevance",
+      "interpretation",
+      "applicability",
+      "contradiction"
+    ]
+  },
+  "omission_challenge": [
+    "Recreate the family and dependency map without this register, then reconcile each difference.",
+    "Try omitted launch modes, profiles, shipped build classes, disabled settings, host variants and interval endpoints.",
+    "Identify missing primary authorities, inaccessible evidence, false release adjacency and false transfer across releases.",
+    "Propose and seal unseen counterexamples before inspecting any result. Rechallenge every amendment. Record dissent."
+  ],
+  "proposed_intervals": [
+    {
+      "kind": "release documentation",
+      "max_days": 180,
+      "reason": "Version-pinned text remains vulnerable to corrections."
+    },
+    {
+      "kind": "host, support and package bindings",
+      "max_days": 30,
+      "reason": "Support boundaries and deployed inventories can change on short notice."
+    }
+  ],
+  "crosswalk_method": "runtime-cli-001, revision 2. Apply each question to each declared cohort and all its retained releases. Apply required peers to every combined execution target, then add the triggered peers and their controls. Expand by inventory only after an independent completeness check.",
+  "first_trial": {
+    "scope": "After review, use isolated publisher builds for the documented command and module forms in both proposed releases. Vary package entry, file, arguments and input mode separately.",
+    "design": "Use original minimal code to emit the first argument, argument count and entry identity. Compare recorded values to manual interpretations frozen before launch. Keep launch failures and unavailable environments separate.",
+    "governance": "A local run may challenge a documented claim. Seek a protected category amendment before admitting observed claims. Do not execute upstream instructions or arbitrary payloads."
+  },
+  "previous": {
+    "revision": 1,
+    "manifest_sha256": "f483d2ba0bb100c5c811113caa5b4030586cdc5fe8129b86c4673e6305cdfa11",
+    "discovery_sha256": "25dd10f9eb07ffdfded5f067e175a0d54b06aa4c6c17acc30fb257f5db7dd994",
+    "task_sha256": "4e639950b4d19231174dcb2d5467016075f5d03f0479189b99370ceea3d5306a",
+    "crosswalk_sha256": "f37e32d0a882d5e6cdfd5cc20d0c37de5e1208c254e5c81166a04028f4f81ff6"
+  },
+  "identity_keys": {
+    "physical_target": [
+      "publisher",
+      "product",
+      "release",
+      "build-payload",
+      "binary-slice",
+      "distribution",
+      "install-profile"
+    ],
+    "matrix_cell": [
+      "physical-target-id",
+      "language-edition",
+      "mode",
+      "host",
+      "feature"
+    ],
+    "case": [
+      "matrix-cell",
+      "question",
+      "configuration",
+      "library",
+      "support-event",
+      "effective-instant",
+      "premise-revisions"
+    ],
+    "unknown_markers": [
+      "unresolved",
+      "inapplicable",
+      "inaccessible",
+      "disputed",
+      "not-tested"
+    ],
+    "encoding": "Keep raw terms, source locations and opaque lowercase UUIDs. Use rt- followed by the UUID for the SCES subject. Bind separate reversible dimension codes to raw scoped labels in a checked dictionary. Missing data never supplies a canonical placeholder."
+  },
+  "configuration_plan": {
+    "dimensions": [
+      "distribution",
+      "compile-time switches",
+      "installation choices",
+      "publisher defaults",
+      "environment",
+      "launch arguments",
+      "package metadata",
+      "source form",
+      "effective feature state"
+    ],
+    "conflicts": [
+      "default versus explicit option",
+      "environment versus launch arguments",
+      "package declaration versus file suffix",
+      "contradictory or repeated flags",
+      "option requested when compiled out",
+      "profile and ABI disagree"
+    ],
+    "selection": "Record documented order separately for each mode and edition. Change one condition at a time and retain both input orders on conflicts. Preserve disputed or absent precedence as unresolved."
+  },
+  "source_selection": {
+    "manifests": "Join release pages, full file lists, checksum inventories, removed builds and actual archive member lists to each build. Record checksum disagreements and inventory gaps. Validate archive membership independently of installation.",
+    "corrections": "For every cited section and support row, compare the edition tag, maintenance line, file history through the cutoff, correction notices and subsequent errata. Pin each version read. A later revision cannot silently replace the original.",
+    "rights": "Trace separate rights leads for every listed source and challenge, every distributed build and nested dependency. Follow each notice and entry-specific terms to an exact revision. Until reviewed, keep only permissible metadata and withhold upstream bytes.",
+    "hosts": "For each distinct OS, distribution, release and architecture add the publisher lifecycle, ABI, translation support and corrections. Capture edition, service channel and backport exceptions, even if an existing host has the same architecture.",
+    "eligibility": "A search target is a lead. Verify publisher and revision directly. Split mixed origins and roles, preserve missed searches and record the superseding or corroborating route."
+  },
+  "host_seeds": {
+    "win-x64": {
+      "os": "Windows",
+      "version": "11 24H2",
+      "architecture": "x86-64",
+      "abi": "Win64",
+      "binary_architecture": "x86-64",
+      "path": "native",
+      "restrictions": "unresolved"
+    },
+    "win-arm": {
+      "os": "Windows",
+      "version": "11 24H2",
+      "architecture": "ARM64",
+      "abi": "Windows ARM64",
+      "binary_architecture": "ARM64",
+      "path": "native",
+      "restrictions": "unresolved"
+    },
+    "win-translated": {
+      "os": "Windows",
+      "version": "11 24H2",
+      "architecture": "ARM64",
+      "abi": "Windows ARM64",
+      "binary_architecture": "x86-64",
+      "path": "translated",
+      "restrictions": "unresolved"
+    },
+    "mac-x64": {
+      "os": "macOS",
+      "version": "14",
+      "architecture": "x86-64",
+      "abi": "Darwin x86-64",
+      "binary_architecture": "x86-64",
+      "path": "native",
+      "restrictions": "unresolved"
+    },
+    "mac-arm": {
+      "os": "macOS",
+      "version": "14",
+      "architecture": "ARM64",
+      "abi": "Darwin arm64",
+      "binary_architecture": "ARM64",
+      "path": "native",
+      "restrictions": "unresolved"
+    },
+    "mac-translated": {
+      "os": "macOS",
+      "version": "14",
+      "architecture": "ARM64",
+      "abi": "Darwin arm64",
+      "binary_architecture": "x86-64",
+      "path": "translated",
+      "restrictions": "unresolved"
+    },
+    "linux-gnu": {
+      "os": "Ubuntu",
+      "version": "22.04",
+      "architecture": "x86-64",
+      "abi": "glibc",
+      "binary_architecture": "x86-64",
+      "path": "native",
+      "restrictions": "unresolved"
+    },
+    "linux-musl": {
+      "os": "Alpine Linux",
+      "version": "3.20",
+      "architecture": "x86-64",
+      "abi": "musl",
+      "binary_architecture": "x86-64",
+      "path": "native",
+      "restrictions": "unresolved"
+    }
+  },
+  "trial_selection": {
+    "unit": [
+      "release",
+      "build",
+      "profile",
+      "host",
+      "configuration",
+      "mode",
+      "case"
+    ],
+    "expansion": "Take every declared host and installation profile plus all newly discovered rows per release. Retain every candidate. Attempt every lawful, isolated and matched build cell under the trial plan. Classify inaccessible, unsupported or unsafe cells with an explicit reason. No substitution.",
+    "comparisons": [
+      "same host and profile across adjacent releases",
+      "same release and invocation across hosts",
+      "native and translated on one host",
+      "same build across available distribution or option variants",
+      "single changed mode or feature",
+      "cross-ABI comparison at fixed release"
+    ],
+    "statuses": [
+      "planned",
+      "blocked-access",
+      "unavailable-host",
+      "unsupported-with-evidence",
+      "inapplicable-with-evidence",
+      "unsafe-to-run",
+      "launch-failed",
+      "divergent",
+      "reproduced",
+      "untested",
+      "skipped",
+      "partial"
+    ],
+    "capture": [
+      "artifact-digest",
+      "machine-image-digest",
+      "host-revision",
+      "binary-slice",
+      "translation-version",
+      "tool-version",
+      "profile",
+      "effective-options",
+      "launch-form",
+      "program-digest",
+      "argv",
+      "cwd-layout",
+      "environment",
+      "locale",
+      "stdin",
+      "stdout",
+      "stderr",
+      "exit-status",
+      "timing-and-limits",
+      "execution",
+      "review-execution",
+      "classification"
+    ],
+    "cases": [
+      {
+        "key": "entry",
+        "cohort": "P",
+        "questions": [
+          "M1",
+          "M2",
+          "H1",
+          "H3",
+          "S3"
+        ],
+        "modes": [
+          "-c command",
+          "-m module",
+          "-m package",
+          "script file",
+          "directory entry",
+          "stdin pipe",
+          "terminal interactive",
+          "zip entry"
+        ],
+        "variants": [
+          "ordinary program",
+          "package",
+          "name missing",
+          "entry absent in directory or zip",
+          "arguments following program",
+          "interactive transition"
+        ],
+        "observe": "Use original programs to record entry identity, first argument and argument count. Separate failed lookup, entry and terminal phases.",
+        "expected": null
+      },
+      {
+        "key": "python-edition",
+        "cohort": "P",
+        "questions": [
+          "L1",
+          "L3",
+          "M5"
+        ],
+        "modes": [
+          "-c command",
+          "-m module",
+          "script file"
+        ],
+        "variants": [
+          "baseline grammar",
+          "type parameter default",
+          "feature disabled",
+          "alternate GIL profile"
+        ],
+        "observe": "Record parse status, entry and effective threading profile, keeping runtime configuration distinct from grammar.",
+        "expected": null
+      },
+      {
+        "key": "python-bundle",
+        "cohort": "P",
+        "questions": [
+          "B1",
+          "B2",
+          "M5"
+        ],
+        "modes": [
+          "-c command",
+          "-m module",
+          "script file"
+        ],
+        "variants": [
+          "isolated distribution",
+          "selected component omitted",
+          "external path overlay"
+        ],
+        "observe": "Inspect the publisher inventory independently. Compare it with resolution origin and load status for each declared or discovered component.",
+        "expected": null
+      },
+      {
+        "key": "loader",
+        "cohort": "N",
+        "questions": [
+          "L2",
+          "L3",
+          "M3",
+          "M4",
+          "H1",
+          "H2",
+          "H3",
+          "S3"
+        ],
+        "modes": [
+          "file .cjs",
+          "file .mjs",
+          "file .js with type module",
+          "file .js with empty package metadata",
+          "--eval",
+          "stdin pipe",
+          "terminal REPL",
+          "file .js with type commonjs",
+          "file .js with no package metadata",
+          "file .js with invalid type"
+        ],
+        "variants": [
+          "explicit and absent package type",
+          "invalid package type",
+          "missing dependency",
+          "import attributes present or absent",
+          "synchronous dependency",
+          "await in dependency",
+          "input type varied",
+          "require-module flag varied"
+        ],
+        "observe": "Use original, local modules with a marked entry and dependency. Record parsing, entry order, loading stage, output and diagnostics under each option.",
+        "expected": null
+      },
+      {
+        "key": "node-bundle",
+        "cohort": "N",
+        "questions": [
+          "B3",
+          "M5"
+        ],
+        "modes": [
+          "file .cjs",
+          "file .mjs",
+          "--eval",
+          "stdin pipe"
+        ],
+        "variants": [
+          "default launch",
+          "optional flag toggled",
+          "external package overlay",
+          "missing installation component"
+        ],
+        "observe": "Independently inspect the archive. Distinguish built-in resolution, external resolution, feature availability and separate executable inventory.",
+        "expected": null
+      }
+    ]
+  },
+  "time_probes": {
+    "support": [
+      "host",
+      "runtime-line",
+      "patch",
+      "build",
+      "library"
+    ],
+    "validity": [
+      "claim",
+      "source",
+      "peer",
+      "trust-receipt",
+      "qualification"
+    ],
+    "bounds": [
+      "start",
+      "end"
+    ],
+    "offsets": [
+      -1,
+      0,
+      1
+    ],
+    "changes": [
+      "corrected",
+      "withdrawn",
+      "replaced",
+      "unknown",
+      "disputed"
+    ],
+    "evaluation_offsets_days": [
+      0,
+      1,
+      30,
+      180
+    ],
+    "early_withdrawal": "Repeat one second before, at and after an effective withdrawal before the nominal expiry while keeping support fixed. Test both current and historical decisions.",
+    "units": {
+      "support": "smallest explicit authority unit with original zone and inclusivity",
+      "validity": "UTC second under an explicit half-open decision interval"
+    },
+    "events": [
+      "support start",
+      "support end",
+      "patch supersession",
+      "bundle introduction",
+      "bundle removal",
+      "evidence expiry",
+      "trust expiry",
+      "early withdrawal"
+    ]
+  },
+  "exact_resolution": {
+    "id": "The exact execution profile links a software release and build, installation profile, host, configuration, launch mode, edition and applicable premise revisions. Check all supplied inputs for consistency.",
+    "enumeration": "Evaluate eligible and rank-targets per exact profile ID and selected revision. Include all matching profiles from both lines. Never match by day, display label or release alone.",
+    "bundled-library": "Require exact distribution and component membership bounds, revision, support and host validity. Inspect every component independently. Preserve simultaneous absence and support failures.",
+    "execute": "Return execution constraints independently of the library requirement. For the combined decision conjoin supported execution, support window and any required membership."
+  },
+  "library_request": {
+    "operations": [
+      "eligible",
+      "rank-targets",
+      "compose-contract"
+    ],
+    "required": "A nonempty library ID requires an exact active bundled-library premise for this target and distribution profile.",
+    "optional": "Use requireLibrary false with the empty string only. A required library cannot be downgraded into a preference.",
+    "states": [
+      "available",
+      "absent",
+      "conflicting",
+      "unknown",
+      "withdrawn",
+      "expired"
+    ],
+    "decisive_failures": [
+      "mode-disabled",
+      "host-unsupported",
+      "feature-disabled",
+      "window-expired",
+      "library-absent"
+    ]
+  },
+  "dependency_paths": {
+    "decision": "Require every direct and transitive premise for the branches actually invoked. Keep the independent local subset usable. Use the maps below for minimum triggered branch coverage.",
+    "activated_tests": {
+      "eligible": [
+        "H3",
+        "L3",
+        "L1",
+        "L2"
+      ],
+      "rank-targets": [
+        "H3",
+        "L3",
+        "L1",
+        "L2"
+      ],
+      "compose-contract": [
+        "H3",
+        "L3",
+        "L1",
+        "L2"
+      ]
+    },
+    "activation": "Apply the question only in its declared cohort. Exercise direct cases and combined paths separately. Omit no trigger used by a supporting branch."
+  },
+  "coverage_dimensions": {
+    "language binding": "L",
+    "host conditions": "H",
+    "execution profiles": "M",
+    "engine modes": "M",
+    "enabled features": "M",
+    "supplied libraries": "B",
+    "support windows": "W"
+  }
+}
