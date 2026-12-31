@@ -1,0 +1,257 @@
+[
+  {
+    "operation": "support-window",
+    "case": "positive",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 14
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "support-window",
+    "case": "negative",
+    "inputs": {
+      "id": "a",
+      "host": "abi-2",
+      "day": 14
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "support-window",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 19
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "support-window",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 20
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "support-window",
+    "case": "conflict",
+    "inputs": {
+      "id": "c",
+      "host": "abi-1",
+      "day": 14
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "positive",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "product": "product-1",
+      "edition": "lang-2",
+      "mode": "cli",
+      "feature": "strict"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "negative",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-b",
+      "profile": "base",
+      "configuration": "clean",
+      "product": "product-1",
+      "edition": "lang-2",
+      "mode": "cli",
+      "feature": "strict"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 19,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "product": "product-1",
+      "edition": "lang-2",
+      "mode": "cli",
+      "feature": "strict"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 20,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "product": "product-1",
+      "edition": "lang-2",
+      "mode": "cli",
+      "feature": "strict"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "execute",
+    "case": "conflict",
+    "inputs": {
+      "id": "c",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-c",
+      "profile": "base",
+      "configuration": "clean",
+      "product": "product-1",
+      "edition": "lang-2",
+      "mode": "cli",
+      "feature": "strict"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "positive",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "revision": "r1",
+      "library": "text"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "negative",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "revision": "r2",
+      "library": "text"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 19,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "revision": "r1",
+      "library": "text"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "boundary",
+    "inputs": {
+      "id": "a",
+      "host": "abi-1",
+      "day": 20,
+      "build": "build-a",
+      "profile": "base",
+      "configuration": "clean",
+      "revision": "r1",
+      "library": "text"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bundled-library",
+    "case": "conflict",
+    "inputs": {
+      "id": "c",
+      "host": "abi-1",
+      "day": 14,
+      "build": "build-c",
+      "profile": "base",
+      "configuration": "clean",
+      "revision": "r3",
+      "library": "text"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]
