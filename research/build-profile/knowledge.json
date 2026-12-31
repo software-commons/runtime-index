@@ -1,0 +1,692 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "runtime-index-build-study",
+  "edition": "0.1.0",
+  "source": "0deea7514bbb3470de599778cbee4fa3f2bd161014598febd2732cb6f8b59852",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Synthetic S1 and W1 exercise with one resolved profile per record. Days count from 1970-01-01 UTC.",
+    "limitations": [
+      "Each profile has one mode and feature and an exhaustive one-component inventory.",
+      "A false result concerns the requested combination. It cannot demonstrate physical absence."
+    ],
+    "exclusions": {
+      "deployment": "No real releases, devices, peer bindings, support evidence or observed behavior."
+    }
+  },
+  "schema": {
+    "id": "runtime-index/build-study",
+    "edition": "0.1.0",
+    "fields": {
+      "product": "string",
+      "release": "string",
+      "build": "string",
+      "profile": "string",
+      "configuration": "string",
+      "host": "string",
+      "start": "integer",
+      "end": "integer",
+      "mode": "string",
+      "edition": "string",
+      "feature": "string",
+      "revision": "string",
+      "libraries": "strings",
+      "since": "integer",
+      "removed": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "support-window": {
+        "kind": "rule",
+        "explanation": "Match the selected host and require the day to fall from start inclusive to end exclusive.",
+        "evidence": [
+          "design"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "host": "string",
+          "day": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "host"
+                },
+                {
+                  "input": "host"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "start"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "end"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "execute": {
+        "kind": "rule",
+        "explanation": "Within host support, match the selected product, build, edition, mode, profile, feature and configuration.",
+        "evidence": [
+          "design"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "product": "string",
+          "build": "string",
+          "edition": "string",
+          "host": "string",
+          "mode": "string",
+          "profile": "string",
+          "feature": "string",
+          "day": "integer",
+          "configuration": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "host"
+                },
+                {
+                  "input": "host"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "start"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "end"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "build"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "profile"
+                },
+                {
+                  "input": "profile"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "configuration"
+                },
+                {
+                  "input": "configuration"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "product"
+                },
+                {
+                  "input": "product"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "edition"
+                },
+                {
+                  "input": "edition"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "mode"
+                },
+                {
+                  "input": "mode"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "feature"
+                },
+                {
+                  "input": "feature"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "bundled-library": {
+        "kind": "rule",
+        "explanation": "Match the supported build, profile, configuration and revision. Require a listed library from its introduction day until its removal day, excluding the latter.",
+        "evidence": [
+          "design"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "library": "string",
+          "profile": "string",
+          "day": "integer",
+          "build": "string",
+          "revision": "string",
+          "host": "string",
+          "configuration": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "field": "host"
+                },
+                {
+                  "input": "host"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "start"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "end"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "build"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "profile"
+                },
+                {
+                  "input": "profile"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "configuration"
+                },
+                {
+                  "input": "configuration"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "revision"
+                },
+                {
+                  "input": "revision"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "libraries"
+                },
+                {
+                  "input": "library"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "since"
+                },
+                {
+                  "input": "day"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "day"
+                },
+                {
+                  "field": "removed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "design": {
+      "revision": "1",
+      "locator": "synthetic/build-study/design",
+      "status": "supported"
+    },
+    "target": {
+      "revision": "1",
+      "locator": "synthetic/build-study/target",
+      "status": "supported"
+    },
+    "host": {
+      "revision": "1",
+      "locator": "synthetic/build-study/host",
+      "status": "supported"
+    },
+    "dispute": {
+      "revision": "1",
+      "locator": "synthetic/build-study/dispute",
+      "status": "conflicting"
+    },
+    "window": {
+      "revision": "1",
+      "locator": "synthetic/build-study/window",
+      "status": "supported"
+    },
+    "launch": {
+      "revision": "1",
+      "locator": "synthetic/build-study/launch",
+      "status": "supported"
+    },
+    "component": {
+      "revision": "1",
+      "locator": "synthetic/build-study/component",
+      "status": "supported"
+    }
+  },
+  "records": [
+    {
+      "id": "a",
+      "label": "Profile a",
+      "aliases": [
+        "shared"
+      ],
+      "links": [],
+      "evidence": [
+        "design",
+        "target"
+      ],
+      "facts": {
+        "product": {
+          "value": "product-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "release": {
+          "value": "release-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "build": {
+          "value": "build-a",
+          "evidence": [
+            "target"
+          ]
+        },
+        "profile": {
+          "value": "base",
+          "evidence": [
+            "target"
+          ]
+        },
+        "configuration": {
+          "value": "clean",
+          "evidence": [
+            "target"
+          ]
+        },
+        "host": {
+          "value": "abi-1",
+          "evidence": [
+            "host"
+          ]
+        },
+        "start": {
+          "value": 10,
+          "evidence": [
+            "window"
+          ]
+        },
+        "end": {
+          "value": 20,
+          "evidence": [
+            "window"
+          ]
+        },
+        "mode": {
+          "value": "cli",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "edition": {
+          "value": "lang-2",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "feature": {
+          "value": "strict",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "revision": {
+          "value": "r1",
+          "evidence": [
+            "component"
+          ]
+        },
+        "libraries": {
+          "value": [
+            "text"
+          ],
+          "evidence": [
+            "component"
+          ]
+        },
+        "since": {
+          "value": 8,
+          "evidence": [
+            "component"
+          ]
+        },
+        "removed": {
+          "value": 25,
+          "evidence": [
+            "component"
+          ]
+        }
+      }
+    },
+    {
+      "id": "b",
+      "label": "Profile b",
+      "aliases": [
+        "shared"
+      ],
+      "links": [],
+      "evidence": [
+        "design",
+        "target"
+      ],
+      "facts": {
+        "product": {
+          "value": "product-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "release": {
+          "value": "release-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "build": {
+          "value": "build-b",
+          "evidence": [
+            "target"
+          ]
+        },
+        "profile": {
+          "value": "base",
+          "evidence": [
+            "target"
+          ]
+        },
+        "configuration": {
+          "value": "clean",
+          "evidence": [
+            "target"
+          ]
+        },
+        "host": {
+          "value": "abi-1",
+          "evidence": [
+            "host"
+          ]
+        },
+        "start": {
+          "value": 10,
+          "evidence": [
+            "window"
+          ]
+        },
+        "end": {
+          "value": 20,
+          "evidence": [
+            "window"
+          ]
+        },
+        "mode": {
+          "value": "cli",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "edition": {
+          "value": "lang-2",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "feature": {
+          "value": "strict",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "revision": {
+          "value": "r2",
+          "evidence": [
+            "component"
+          ]
+        },
+        "libraries": {
+          "value": [
+            "core"
+          ],
+          "evidence": [
+            "component"
+          ]
+        },
+        "since": {
+          "value": 12,
+          "evidence": [
+            "component"
+          ]
+        },
+        "removed": {
+          "value": 18,
+          "evidence": [
+            "component"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c",
+      "label": "Profile c",
+      "aliases": [
+        "shared"
+      ],
+      "links": [],
+      "evidence": [
+        "design",
+        "target"
+      ],
+      "facts": {
+        "product": {
+          "value": "product-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "release": {
+          "value": "release-1",
+          "evidence": [
+            "target"
+          ]
+        },
+        "build": {
+          "value": "build-c",
+          "evidence": [
+            "target"
+          ]
+        },
+        "profile": {
+          "value": "base",
+          "evidence": [
+            "target"
+          ]
+        },
+        "configuration": {
+          "value": "clean",
+          "evidence": [
+            "target"
+          ]
+        },
+        "host": {
+          "value": "abi-1",
+          "evidence": [
+            "dispute"
+          ]
+        },
+        "start": {
+          "value": 10,
+          "evidence": [
+            "window"
+          ]
+        },
+        "end": {
+          "value": 20,
+          "evidence": [
+            "window"
+          ]
+        },
+        "mode": {
+          "value": "cli",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "edition": {
+          "value": "lang-2",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "feature": {
+          "value": "strict",
+          "evidence": [
+            "launch"
+          ]
+        },
+        "revision": {
+          "value": "r3",
+          "evidence": [
+            "component"
+          ]
+        },
+        "libraries": {
+          "value": [
+            "text"
+          ],
+          "evidence": [
+            "component"
+          ]
+        },
+        "since": {
+          "value": 8,
+          "evidence": [
+            "component"
+          ]
+        },
+        "removed": {
+          "value": 25,
+          "evidence": [
+            "component"
+          ]
+        }
+      }
+    }
+  ]
+}
