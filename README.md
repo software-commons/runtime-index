@@ -6,6 +6,24 @@ Runtime Index is intended to identify versioned execution targets for comparing 
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for execute, bundled-library. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## What does the selected program see?
+
+Consider a command string and an ordinary module launched by name. A
+launcher may know the module name before it finds the file. That makes
+the time at which a reader asks for `sys.argv[0]` important.
+
+| CPython manual | Command string at entry | Ordinary source module at entry |
+| --- | --- | --- |
+| [3.12.0](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/using/cmdline.rst#L62-L108) | [`-c`](sces/records/claim/m1-7b0c52e743974952885bb63fd5b1eaaf--1.json) | [Full path to the module file](sces/records/claim/m1-712619c026db4415a42f435f652ca52e--1.json) |
+| [3.13.0](https://github.com/python/cpython/blob/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/using/cmdline.rst#L63-L109) | [`-c`](sces/records/claim/m1-bfda5c5f965d46f8b496b8866f8ecb55--1.json) | [Full path to the module file](sces/records/claim/m1-97cd1d8261ac4c91bf67a8ff2102e155--1.json) |
+
+The manuals place `-m` itself in the lookup phase. The four cells above
+are provisional readings of release texts for successful dispatch with
+[restricted inputs](research/m1/scope.json). They do not establish an
+exact path spelling, a working installation or an observed result.
+See the [study and replay instructions](research/m1/README.md) for
+exclusions, verification and open questions.
+
 ## Purpose
 
 Identify versioned execution targets for comparing implementation behavior. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
