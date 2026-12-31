@@ -1,0 +1,7 @@
+# Reproduce the frozen proposal on checkouts that normally use CRLF.
+AMENDMENT.md text eol=lf
+RESEARCH_TASK.md text eol=lf
+discovery.json text eol=lf
+test_frame.py text eol=lf
+verify_frame.py text eol=lf
+FREEZE.sha256 text eol=lf
