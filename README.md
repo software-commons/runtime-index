@@ -6,6 +6,13 @@ Runtime Index is intended to identify versioned execution targets for comparing 
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for execute, bundled-library. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Do these checks refer to the same build?
+
+Try the [offline execution exercise](examples/target.md). Check when a
+launch and a bundled library differ, then compare the same day with a
+separate platform interval and a suite manifest. The example explains
+why an execution target still needs independent bindings.
+
 ## What does the selected program see?
 
 Consider a command string and an ordinary module launched by name. A
